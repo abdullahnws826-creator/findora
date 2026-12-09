@@ -1,0 +1,6 @@
+{
+  "name": "findora",
+  "private": true,
+  "type": "module",
+  "scripts": { "build": "node build.mjs", "start": "node manager/server.mjs" }
+}

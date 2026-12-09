@@ -18,10 +18,23 @@ const discount = p => p.originalPriceVerified && p.price && p.originalPrice > p.
 
 export function build() {
   const read = f => JSON.parse(fs.readFileSync(path.join(ROOT, 'data', f), 'utf8'));
-  const settings = read('settings.json');
+  const warnings = [];
+  let settings;
+  try {
+    settings = read('settings.json');
+  } catch (error) {
+    if (error.code !== 'ENOENT') throw error;
+    settings = {
+      siteUrl: '',
+      instagram: 'findora.pk',
+      contactEmail: '',
+      heroImage: '/images/site/hero.jpg',
+      heroAlt: 'Desk lamp, kettle, earbuds and a tote bag arranged on a table',
+    };
+    warnings.push('Settings file is missing; default settings were used.');
+  }
   const all = read('products.json');
   const siteUrl = (settings.siteUrl || process.env.URL || '').replace(/\/+$/, '');
-  const warnings = [];
   const products = all.filter(p => p.status === 'published').filter(p => {
     const e = problems(p, all);
     if (e.length) warnings.push(`"${p.name}" was left out: ${e.join(' ')}`);

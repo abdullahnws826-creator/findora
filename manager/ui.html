@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Findora product manager</title>
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;padding-bottom:130px;font:15px/1.5 system-ui,sans-serif;color:#17171a;background:#f5f4f1}
+header{background:#000;color:#fff;padding:14px 20px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+header b{font-size:1.2rem;margin-right:auto}header b span{color:#ff6a13}header a{color:#fff}
+main{max-width:1180px;margin:0 auto;padding:20px;display:grid;gap:20px;grid-template-columns:minmax(0,340px) minmax(0,1fr);align-items:start}
+@media(max-width:800px){main{grid-template-columns:minmax(0,1fr)}}
+section{background:#fff;border:1px solid #ddd;padding:18px;border-radius:4px}
+button{font:inherit;font-weight:600;padding:9px 14px;border:1px solid #999;background:#fff;border-radius:3px;cursor:pointer}
+button.primary{background:#ff6a13;border-color:#ff6a13;color:#000}button.danger{color:#a30000}
+#list{list-style:none;padding:0;margin:12px 0}
+#list button{display:flex;gap:10px;width:100%;text-align:left;align-items:center;border:0;border-top:1px solid #eee;border-radius:0;padding:8px 4px}
+#list img{width:44px;height:44px;object-fit:cover;background:#eee}#list small{display:block;font-weight:400;color:#666}
+label{display:block;font-weight:600;margin:12px 0 0}label small{font-weight:400;color:#666}
+input,select,textarea{display:block;width:100%;font:inherit;font-weight:400;padding:8px;border:1px solid #bbb;border-radius:3px;margin-top:3px}
+input[type=checkbox]{display:inline;width:auto;margin-right:8px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+#images{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+#images figure{margin:0;width:110px}#images img{width:110px;height:110px;object-fit:contain;background:#eee}
+#images button{font-size:12px;padding:3px 6px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+#msg{position:fixed;left:20px;right:20px;bottom:16px;max-width:640px;margin:auto;padding:12px 16px;background:#000;color:#fff;border-radius:4px;cursor:pointer}
+#msg.bad{background:#a30000}
+</style></head><body>
+<header><b>findora<span>.</span> product manager</b><a id="preview" target="_blank">Preview website</a><button id="settingsBtn">Settings</button></header>
+<main>
+<section>
+  <button class="primary" id="new">Add product</button>
+  <input id="find" type="search" placeholder="Find a product" aria-label="Find a product" style="margin-top:12px">
+  <ul id="list"></ul>
+  <button class="danger" id="nodemo">Delete all demo products</button>
+</section>
+<div>
+<section id="editor">
+<form id="form">
+  <h2 id="title">Add product</h2>
+  <label>Product name<input name="name" required></label>
+  <div class="two">
+    <label>Category<select name="category"></select></label>
+    <label>Marketplace<input name="marketplace" list="markets" placeholder="Daraz"><datalist id="markets"><option>Daraz</option><option>AliExpress</option></datalist></label>
+  </div>
+  <label>Your affiliate link <small>Paste it exactly as the affiliate program gives it</small><input name="affiliateUrl" placeholder="https://"></label>
+  <p><button type="button" id="testlink">Test this link</button></p>
+  <div class="two">
+    <label>Price <small>optional</small><input name="price" inputmode="decimal"></label>
+    <label>Currency<select name="currency"><option>PKR</option><option>USD</option><option>GBP</option><option>EUR</option><option>AED</option></select></label>
+    <label>Original price <small>optional</small><input name="originalPrice" inputmode="decimal"></label>
+    <label>Price checked on<input name="priceCheckedOn" type="date"></label>
+  </div>
+  <label><input type="checkbox" name="originalPriceVerified">I checked this original price on the marketplace (shows it and the discount)</label>
+  <label>Short description <small>one sentence, used on cards and share previews</small><input name="shortDescription" maxlength="160"></label>
+  <label>Full description <small>leave a blank line between paragraphs</small><textarea name="description" rows="5"></textarea></label>
+  <label>Main features <small>one per line</small><textarea name="features" rows="4"></textarea></label>
+  <label>Specifications <small>one per line, like Capacity: 1 litre</small><textarea name="specifications" rows="4"></textarea></label>
+  <label>Images <small>the first is the main one; use photos you are allowed to use</small><input type="file" id="upload" accept="image/*" multiple></label>
+  <div id="images"></div>
+  <div class="two">
+    <label>Availability <small>optional</small><input name="availability" placeholder="In stock"></label>
+    <label>Availability checked on <small>needed to show it</small><input name="availabilityCheckedOn" type="date"></label>
+  </div>
+  <label>Buying notes <small>optional, e.g. sizes or warranty to check</small><textarea name="buyingNotes" rows="2"></textarea></label>
+  <div class="two">
+    <label>Date added<input name="dateAdded" type="date"></label>
+    <label>Page address <small>keep it unchanged after sharing</small><input name="slug" placeholder="made from the name"></label>
+  </div>
+  <label><input type="checkbox" name="featured">Feature in Trending finds</label>
+  <label id="demoRow"><input type="checkbox" name="demo">This is a demo entry</label>
+  <label>Visibility<select name="status"><option value="draft">Unpublished (draft)</option><option value="published">Published</option></select></label>
+  <div class="actions"><button class="primary">Save product</button><button type="button" class="danger" id="del">Delete product</button></div>
+</form>
+</section>
+<section id="settings" hidden>
+<form id="sform">
+  <h2>Settings</h2>
+  <label>Website address <small>after your first deploy; needed for share previews</small><input name="siteUrl" placeholder="https://findora.netlify.app"></label>
+  <label>Instagram username<input name="instagram"></label>
+  <label>Contact email <small>optional, shown publicly</small><input name="contactEmail" type="email"></label>
+  <label>Homepage photo <small>landscape works best</small><input type="file" id="hero" accept="image/*"></label>
+  <input type="hidden" name="heroImage">
+  <label>Describe the homepage photo<input name="heroAlt"></label>
+  <div class="actions"><button class="primary">Save settings</button></div>
+</form>
+</section>
+</div>
+</main>
+<div id="msg" role="status" hidden></div>
+<script>
+const $ = s => document.querySelector(s);
+const form = $('#form'), F = form.elements, S = $('#sform').elements;
+let data, current = null, images = [], dirty = false;
+
+function say(text, bad) { const m = $('#msg'); m.textContent = text; m.className = bad ? 'bad' : ''; m.hidden = false; clearTimeout(say.t); if (!bad) say.t = setTimeout(() => m.hidden = true, 6000); }
+$('#msg').onclick = () => $('#msg').hidden = true;
+async function api(url, payload) {
+  const r = await fetch(url, payload && { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Findora': '1' }, body: JSON.stringify(payload) }).catch(() => { throw new Error('The manager is not running. Start it again.'); });
+  const j = await r.json();
+  if (!r.ok) throw new Error(j.error);
+  return j;
+}
+const run = fn => async e => { e?.preventDefault(); try { await fn(e); } catch (err) { say(err.message, true); } };
+const built = (what, b) => say([what + '. Preview updated. Upload the "site" folder to put it online.', ...b.warnings].join(' '));
+
+async function load() {
+  data = await api('/api/data');
+  F.category.replaceChildren(...data.categories.map(c => new Option(c)));
+  $('#preview').href = `http://localhost:${data.previewPort}`;
+  list();
+}
+function list() {
+  const q = $('#find').value.toLowerCase();
+  $('#list').replaceChildren(...data.products.filter(p => p.name.toLowerCase().includes(q)).sort((a, b) => b.dateAdded.localeCompare(a.dateAdded)).map(p => {
+    const li = document.createElement('li'), b = document.createElement('button'), img = new Image(), span = document.createElement('span'), small = document.createElement('small');
+    img.src = p.images[0] || 'data:,'; img.alt = '';
+    small.textContent = [p.status === 'published' ? 'Published' : 'Draft', p.featured && 'Featured', p.demo && 'Demo'].filter(Boolean).join(', ');
+    span.append(p.name, small); b.append(img, span); b.onclick = () => { if (leave()) edit(p); }; li.append(b); return li;
+  }));
+  $('#nodemo').hidden = !data.products.some(p => p.demo);
+}
+const leave = () => !dirty || confirm('Discard your unsaved changes?');
+function edit(p) {
+  current = p; images = [...(p?.images || [])]; dirty = false; form.reset();
+  $('#editor').hidden = false; $('#settings').hidden = true;
+  $('#title').textContent = p ? 'Edit product' : 'Add product';
+  $('#del').hidden = !p; $('#demoRow').hidden = !p?.demo;
+  if (p) {
+    for (const k of ['name','category','marketplace','affiliateUrl','price','currency','originalPrice','priceCheckedOn','shortDescription','description','availability','availabilityCheckedOn','buyingNotes','dateAdded','slug','status']) F[k].value = p[k] ?? '';
+    for (const k of ['originalPriceVerified','featured','demo']) F[k].checked = !!p[k];
+    F.features.value = p.features.join('\n');
+    F.specifications.value = Object.entries(p.specifications).map(([k, v]) => `${k}: ${v}`).join('\n');
+  }
+  thumbs(); scrollTo(0, 0);
+}
+function thumbs() {
+  $('#images').replaceChildren(...images.map((src, i) => {
+    const fig = document.createElement('figure'), img = new Image(); img.src = src; img.alt = 'Image ' + (i + 1); fig.append(img);
+    const add = (t, fn) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.onclick = () => { fn(); dirty = true; thumbs(); }; fig.append(b); };
+    if (i) add('Make main', () => images.unshift(...images.splice(i, 1)));
+    add('Remove', () => images.splice(i, 1));
+    return fig;
+  }));
+}
+// Resize in the browser so pages stay fast: main, thumbnail and share preview.
+function render(bmp, w, h) {
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, w, h);
+  const s = Math.min(w / bmp.width, h / bmp.height);
+  x.imageSmoothingQuality = 'high';
+  x.drawImage(bmp, (w - bmp.width * s) / 2, (h - bmp.height * s) / 2, bmp.width * s, bmp.height * s);
+  return c.toDataURL('image/jpeg', .84).split(',')[1];
+}
+async function upload(f, name) {
+  const bmp = await createImageBitmap(f).catch(() => { throw new Error('That file is not a picture this browser can read. Use JPG, PNG or WebP.'); });
+  const s = Math.min(1, 1600 / Math.max(bmp.width, bmp.height));
+  const size = [Math.round(bmp.width * s), Math.round(bmp.height * s)];
+  return (await api('/api/image', { name, main: render(bmp, ...size), thumb: render(bmp, 600, 600), og: render(bmp, 1200, 630) })).url;
+}
+$('#upload').onchange = run(async e => { for (const f of e.target.files) { images.push(await upload(f, F.name.value)); dirty = true; thumbs(); } e.target.value = ''; });
+$('#hero').onchange = run(async e => { S.heroImage.value = await upload(e.target.files[0], 'homepage'); say('Photo ready. Choose "Save settings".'); });
+form.addEventListener('input', () => { dirty = true; $('#msg').hidden = true; });
+form.onsubmit = run(async () => {
+  $('#msg').hidden = true;
+  const p = Object.fromEntries(new FormData(form));
+  p.id = current?.id; p.images = images;
+  p.features = F.features.value.split('\n');
+  p.specifications = Object.fromEntries(F.specifications.value.split('\n').filter(l => l.includes(':')).map(l => [l.slice(0, l.indexOf(':')), l.slice(l.indexOf(':') + 1)]));
+  const r = await api('/api/product', p);
+  await load(); edit(r.product); built('Saved', r.build);
+});
+$('#del').onclick = run(async () => { if (!confirm(`Delete "${current.name}"? This cannot be undone here.`)) return; const r = await api('/api/delete', { id: current.id }); await load(); edit(null); built('Deleted', r.build); });
+$('#nodemo').onclick = run(async () => { if (!confirm('Delete every demo product?')) return; const r = await api('/api/delete', { demos: true }); await load(); edit(null); built('Demo products deleted', r.build); });
+$('#testlink').onclick = () => /^https?:\/\//.test(F.affiliateUrl.value.trim()) ? window.open(F.affiliateUrl.value.trim(), '_blank', 'noopener') : say('Paste a link starting with https:// first.', true);
+$('#new').onclick = () => { if (leave()) edit(null); };
+$('#find').oninput = list;
+$('#settingsBtn').onclick = () => { for (const k of ['siteUrl','instagram','contactEmail','heroImage','heroAlt']) S[k].value = data.settings[k]; $('#editor').hidden = true; $('#settings').hidden = false; };
+$('#sform').onsubmit = run(async () => { const r = await api('/api/settings', Object.fromEntries(new FormData($('#sform')))); await load(); built('Settings saved', r.build); });
+addEventListener('beforeunload', e => { if (dirty) e.preventDefault(); });
+run(load)();
+</script>
+</body></html>

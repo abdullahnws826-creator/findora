@@ -1,0 +1,336 @@
+[
+  {
+    "id": "demo-earbuds",
+    "demo": true,
+    "name": "Wireless earbuds with charging case",
+    "slug": "demo-earbuds",
+    "category": "Electronics & Gadgets",
+    "shortDescription": "Compact earbuds for calls, commutes and study sessions.",
+    "description": "Compact earbuds for calls, commutes and study sessions.\n\nThis is a demo entry that shows how a product page looks. It is not a real listing, and the price is a sample figure.",
+    "features": [
+      "Pocket-size charging case",
+      "Touch controls",
+      "Built-in microphone"
+    ],
+    "specifications": {
+      "Connection": "Bluetooth",
+      "Charging": "USB-C"
+    },
+    "images": [
+      "/images/products/demo-earbuds.jpg"
+    ],
+    "price": 3500,
+    "originalPrice": null,
+    "originalPriceVerified": false,
+    "currency": "PKR",
+    "marketplace": "Daraz",
+    "affiliateUrl": "",
+    "priceCheckedOn": "",
+    "availability": "",
+    "availabilityCheckedOn": "",
+    "buyingNotes": "",
+    "dateAdded": "2026-12-04",
+    "featured": true,
+    "status": "published"
+  },
+  {
+    "id": "demo-lamp",
+    "demo": true,
+    "name": "Adjustable LED desk lamp",
+    "slug": "demo-lamp",
+    "category": "Home & Kitchen",
+    "shortDescription": "A jointed lamp that puts light where you are working.",
+    "description": "A jointed lamp that puts light where you are working.\n\nThis is a demo entry that shows how a product page looks. It is not a real listing, and the price is a sample figure.",
+    "features": [
+      "Adjustable arm and head",
+      "Weighted base",
+      "Warm light"
+    ],
+    "specifications": {
+      "Power": "Mains adapter",
+      "Material": "Metal and plastic"
+    },
+    "images": [
+      "/images/products/demo-lamp.jpg"
+    ],
+    "price": 2800,
+    "originalPrice": 3400,
+    "originalPriceVerified": true,
+    "currency": "PKR",
+    "marketplace": "Daraz",
+    "affiliateUrl": "",
+    "priceCheckedOn": "",
+    "availability": "",
+    "availabilityCheckedOn": "",
+    "buyingNotes": "",
+    "dateAdded": "2026-12-03",
+    "featured": true,
+    "status": "published"
+  },
+  {
+    "id": "demo-kettle",
+    "demo": true,
+    "name": "Gooseneck pour-over kettle",
+    "slug": "demo-kettle",
+    "category": "Home & Kitchen",
+    "shortDescription": "A narrow spout for a slow, controlled pour.",
+    "description": "A narrow spout for a slow, controlled pour.\n\nThis is a demo entry that shows how a product page looks. It is not a real listing, and the price is a sample figure.",
+    "features": [
+      "Slim gooseneck spout",
+      "Heat-resistant handle"
+    ],
+    "specifications": {
+      "Capacity": "1 litre",
+      "Material": "Stainless steel"
+    },
+    "images": [
+      "/images/products/demo-kettle.jpg"
+    ],
+    "price": 24.5,
+    "originalPrice": null,
+    "originalPriceVerified": false,
+    "currency": "USD",
+    "marketplace": "AliExpress",
+    "affiliateUrl": "",
+    "priceCheckedOn": "",
+    "availability": "",
+    "availabilityCheckedOn": "",
+    "buyingNotes": "",
+    "dateAdded": "2026-12-02",
+    "featured": true,
+    "status": "published"
+  },
+  {
+    "id": "demo-power",
+    "demo": true,
+    "name": "Slim 10,000 mAh power bank",
+    "slug": "demo-power",
+    "category": "Electronics & Gadgets",
+    "shortDescription": "Backup power that fits in a jacket pocket.",
+    "description": "Backup power that fits in a jacket pocket.\n\nThis is a demo entry that shows how a product page looks. It is not a real listing, and the price is a sample figure.",
+    "features": [
+      "Charge level lights",
+      "Cable included"
+    ],
+    "specifications": {
+      "Capacity": "10,000 mAh",
+      "Ports": "USB-C and USB-A"
+    },
+    "images": [
+      "/images/products/demo-power.jpg"
+    ],
+    "price": 4200,
+    "originalPrice": null,
+    "originalPriceVerified": false,
+    "currency": "PKR",
+    "marketplace": "Daraz",
+    "affiliateUrl": "",
+    "priceCheckedOn": "",
+    "availability": "",
+    "availabilityCheckedOn": "",
+    "buyingNotes": "",
+    "dateAdded": "2026-12-01",
+    "featured": true,
+    "status": "published"
+  },
+  {
+    "id": "demo-bag",
+    "demo": true,
+    "name": "Everyday canvas tote",
+    "slug": "demo-bag",
+    "category": "Fashion & Accessories",
+    "shortDescription": "A roomy tote for books, errands and a laptop sleeve.",
+    "description": "A roomy tote for books, errands and a laptop sleeve.\n\nThis is a demo entry that shows how a product page looks. It is not a real listing, and the price is a sample figure.",
+    "features": [
+      "Flat base",
+      "Sturdy handles"
+    ],
+    "specifications": {
+      "Material": "Canvas"
+    },
+    "images": [
+      "/images/products/demo-bag.jpg"
+    ],
+    "price": 1900,
+    "originalPrice": null,
+    "originalPriceVerified": false,
+    "currency": "PKR",
+    "marketplace": "Daraz",
+    "affiliateUrl": "",
+    "priceCheckedOn": "",
+    "availability": "",
+    "availabilityCheckedOn": "",
+    "buyingNotes": "",
+    "dateAdded": "2026-12-08",
+    "featured": false,
+    "status": "published"
+  },
+  {
+    "id": "demo-tools",
+    "demo": true,
+    "name": "Precision screwdriver set",
+    "slug": "demo-tools",
+    "category": "Tools & DIY",
+    "shortDescription": "Small drivers for glasses, electronics and quick repairs.",
+    "description": "Small drivers for glasses, electronics and quick repairs.\n\nThis is a demo entry that shows how a product page looks. It is not a real listing, and the price is a sample figure.",
+    "features": [
+      "Fitted storage case",
+      "Non-slip grips"
+    ],
+    "specifications": {
+      "Pieces": "5 drivers"
+    },
+    "images": [
+      "/images/products/demo-tools.jpg"
+    ],
+    "price": 11.9,
+    "originalPrice": null,
+    "originalPriceVerified": false,
+    "currency": "USD",
+    "marketplace": "AliExpress",
+    "affiliateUrl": "",
+    "priceCheckedOn": "",
+    "availability": "",
+    "availabilityCheckedOn": "",
+    "buyingNotes": "",
+    "dateAdded": "2026-11-30",
+    "featured": true,
+    "status": "published"
+  },
+  {
+    "id": "demo-jars",
+    "demo": true,
+    "name": "Airtight pantry jar set",
+    "slug": "demo-jars",
+    "category": "Home & Kitchen",
+    "shortDescription": "See what you have and keep dry goods sealed.",
+    "description": "See what you have and keep dry goods sealed.\n\nThis is a demo entry that shows how a product page looks. It is not a real listing, and the price is a sample figure.",
+    "features": [
+      "Three sizes",
+      "Clear sides"
+    ],
+    "specifications": {
+      "Pieces": "3 jars with lids"
+    },
+    "images": [
+      "/images/products/demo-jars.jpg"
+    ],
+    "price": 2400,
+    "originalPrice": null,
+    "originalPriceVerified": false,
+    "currency": "PKR",
+    "marketplace": "Daraz",
+    "affiliateUrl": "",
+    "priceCheckedOn": "",
+    "availability": "",
+    "availabilityCheckedOn": "",
+    "buyingNotes": "",
+    "dateAdded": "2026-12-07",
+    "featured": false,
+    "status": "published"
+  },
+  {
+    "id": "demo-serum",
+    "demo": true,
+    "name": "Skincare bottle and cream jar set",
+    "slug": "demo-serum",
+    "category": "Beauty & Personal Care",
+    "shortDescription": "Refillable containers for a tidy travel routine.",
+    "description": "Refillable containers for a tidy travel routine.\n\nThis is a demo entry that shows how a product page looks. It is not a real listing, and the price is a sample figure.",
+    "features": [
+      "Dropper bottle",
+      "Wide-mouth jar"
+    ],
+    "specifications": {
+      "Pieces": "2"
+    },
+    "images": [
+      "/images/products/demo-serum.jpg"
+    ],
+    "price": 1500,
+    "originalPrice": null,
+    "originalPriceVerified": false,
+    "currency": "PKR",
+    "marketplace": "Daraz",
+    "affiliateUrl": "",
+    "priceCheckedOn": "",
+    "availability": "",
+    "availabilityCheckedOn": "",
+    "buyingNotes": "",
+    "dateAdded": "2026-12-05",
+    "featured": false,
+    "status": "published"
+  },
+  {
+    "id": "demo-bottle",
+    "demo": true,
+    "name": "Insulated steel water bottle",
+    "slug": "demo-bottle",
+    "category": "Everyday Essentials",
+    "shortDescription": "A carry-everywhere bottle with a loop lid.",
+    "description": "A carry-everywhere bottle with a loop lid.\n\nThis is a demo entry that shows how a product page looks. It is not a real listing, and the price is a sample figure.",
+    "features": [
+      "Double-wall body",
+      "Carry loop"
+    ],
+    "specifications": {
+      "Capacity": "750 ml",
+      "Material": "Stainless steel"
+    },
+    "images": [
+      "/images/products/demo-bottle.jpg"
+    ],
+    "price": 2100,
+    "originalPrice": null,
+    "originalPriceVerified": false,
+    "currency": "PKR",
+    "marketplace": "Daraz",
+    "affiliateUrl": "",
+    "priceCheckedOn": "",
+    "availability": "",
+    "availabilityCheckedOn": "",
+    "buyingNotes": "",
+    "dateAdded": "2026-12-06",
+    "featured": false,
+    "status": "published"
+  },
+  {
+    "id": "bd74bc72-fc12-49c6-b3f5-b9c5ff971ae2",
+    "demo": false,
+    "name": "1pcs-5pcs 60W PD USB-C to USB C Fast Charger Cable For Apple iPhone 17 Pro Max 16 15 Plus 14 13 12 11 X XS Type C Quick Charging",
+    "slug": "1pcs-5pcs-60w-pd-usb-c-to-usb-c-fast-charger-cable-for-apple-iphone-17-pro-max-1",
+    "category": "Electronics & Gadgets",
+    "shortDescription": "",
+    "description": "",
+    "features": [
+      "Specifications",
+      "High-concerned chemical",
+      "None",
+      "Material",
+      "Nylon",
+      "Maximum Current",
+      "5A",
+      "Features",
+      "Fast Charge Cable",
+      "Has Retail Package",
+      "Yes",
+      "Origin",
+      "Mainland China"
+    ],
+    "specifications": {},
+    "images": [],
+    "price": 2.92,
+    "originalPrice": 6.41,
+    "originalPriceVerified": true,
+    "currency": "USD",
+    "marketplace": "AliExpress",
+    "affiliateUrl": "https://s.click.aliexpress.com/e/_c3UIxcb7",
+    "priceCheckedOn": "2026-12-08",
+    "availability": "yes",
+    "availabilityCheckedOn": "",
+    "buyingNotes": "",
+    "dateAdded": "2026-12-08",
+    "featured": false,
+    "status": "draft"
+  }
+]
